@@ -1,0 +1,7 @@
+{
+  "sample_status": "Template only: generated market evidence is intentionally absent until run with Adzuna credentials.",
+  "input": {"role": "Engineer", "location": "Texas"},
+  "clarification": {"role": "Software Engineer", "location": "Austin, Texas", "seniority": "Mid-level"},
+  "evidence": [],
+  "note": "Run python main.py --input samples/ambiguous_request/input.json and resume with the clarification JSON when prompted."
+}

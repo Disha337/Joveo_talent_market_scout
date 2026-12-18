@@ -1,0 +1,6 @@
+{
+  "sample_status": "Template only: generated market evidence is intentionally absent until run with Adzuna credentials.",
+  "input": {"role": "Data Analyst", "location": "Bangalore", "seniority": "Mid-level", "work_mode": "Hybrid", "currency": "INR"},
+  "evidence": [],
+  "note": "Run python main.py --input samples/clear_request/input.json to generate a live report."
+}

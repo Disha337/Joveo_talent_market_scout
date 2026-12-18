@@ -1,0 +1,8 @@
+"""Readable Markdown output for a validated market brief."""
+import json
+
+def to_markdown(brief: dict) -> str:
+    insights="\n".join(f"- **{x['finding']}** ({x['confidence']}, {x['supporting_postings']} postings)\n  Evidence: {'; '.join(x.get('evidence',[]))}" for x in brief.get("insights",[])) or "- No evidence-backed insights available."
+    rec=brief.get("recommendations",{}); out=brief.get("hiring_outlook",{}); comp=brief.get("compensation",{}); demand=brief.get("demand",{}); skills=brief.get("skills",{})
+    return f"# Talent Market Scout – Market Brief\n\n## Summary\n{brief.get('summary','')}\n\n## Insights\n{insights}\n\n## Recommendations\n- Suggested title: {rec.get('suggested_job_title','')}\n- Salary band: {rec.get('recommended_salary_band') or 'Insufficient comparable salary data'}\n- Skills: {', '.join(rec.get('skills_to_highlight',[])) or 'No skills detected'}\n"+"\n".join(f"- {x}" for x in rec.get("hiring_recommendations",[]))+f"\n\n## Hiring outlook\n**{out.get('category','COMPETITIVE')}** — {out.get('explanation','')}\n\n## Demand\n- Relevant unique postings: {demand.get('total_unique_relevant',0)}\n- Recent postings (30 days): {demand.get('recent_postings',0)}\n- Top employers: {', '.join(demand.get('top_companies',[])) or 'None observed'}\n\n## Compensation\n- Median: {comp.get('median')} {comp.get('currency')}\n- Middle 50%: {comp.get('middle_50_range') or 'Unavailable'}\n- Salary disclosed: {comp.get('salary_disclosure_pct',0)}%\n\n## Requested skills\n"+"\n".join(f"- {k}: {v} postings ({skills.get('percentages',{}).get(k,0)}%)" for k,v in list(skills.get("frequencies",{}).items())[:15])+f"\n\n## Run notes\n```json\n{json.dumps(brief.get('run_notes',{}),indent=2)}\n```\n"
+
